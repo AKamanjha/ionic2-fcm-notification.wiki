@@ -7,3 +7,9 @@
 3. Add this plugin to your app's module
 4. ### Build the app
    > ionic cordova build android --prod --release
+5. ### Sign The file and enter your keyphrase(password)to sign
+   > jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore my-release-key.jks /Users/biizlo/Desktop/testApp/platforms/android/build/outputs/apk/android-release-unsigned.apk my-alias
+6. ### create signed apk (replace Zipalign path with your android sdk zipalign path)
+   > ~/Library/Android/sdk/build-tools/25.0.3/zipalign -v 4 /Users/biizlo/Desktop/testApp/platforms/android/build/outputs/apk/android-release-unsigned.apk HelloWorld.apk
+7. Verify If apk is signed(same as zipalign path, find path of apksigner path)
+   >  ~/Library/Android/sdk/build-tools/25.0.3/apksigner verify HelloWorld.apk
